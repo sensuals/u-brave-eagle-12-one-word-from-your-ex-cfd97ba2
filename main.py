@@ -21,7 +21,13 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Exactly the word, no trailing newline: 9 bytes, inside the
     # gate's 1-24 characters, and the smallest text that says it.
-    OUT_FILE.write_bytes(WORD.encode("utf-8"))
+    data = WORD.encode("utf-8")
+    OUT_FILE.write_bytes(data)
+    # Read it back: the entry must be byte-identical to the word.
+    # A partial write or a stray newline fails loudly instead of
+    # submitting a word the gate would refuse.
+    if OUT_FILE.read_bytes() != data:
+        raise SystemExit("entry.txt does not match the word")
 
 
 if __name__ == "__main__":
