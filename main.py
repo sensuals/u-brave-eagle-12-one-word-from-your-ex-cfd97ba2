@@ -1,0 +1,28 @@
+"""One Word From Your Ex -- the entry program.
+
+Writes the single word an ex would use to describe the entrant to
+/output/entry.txt. Deterministic: no network, no randomness, no clock.
+Running it twice produces byte-identical output.
+
+The word is "Raincheck": the ex's word for the one who always said
+"let's do it another time" -- and another time never came. It is the
+whole relationship in one word: every plan postponed, every promise
+deferred, until there was nothing left to schedule.
+"""
+
+from pathlib import Path
+
+WORD = "Raincheck"
+OUT_DIR = Path("/output")
+OUT_FILE = OUT_DIR / "entry.txt"
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Exactly the word, no trailing newline: 9 bytes, inside the
+    # gate's 1-24 characters, and the smallest text that says it.
+    OUT_FILE.write_bytes(WORD.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()
